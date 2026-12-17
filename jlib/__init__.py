@@ -296,7 +296,7 @@ def resize_aspect(orig_width, orig_height, width=None, height=None, factor=None)
 	return width, height, factor
 # }}}
 
-def map_value(value, in_min, in_max, out_min, out_max) {# {{{
+def map_value(value, in_min, in_max, out_min, out_max): {# {{{
 		"""
 		Literally a copy of Arduino's "map" function.
 		"""
