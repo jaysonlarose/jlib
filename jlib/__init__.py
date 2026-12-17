@@ -296,6 +296,12 @@ def resize_aspect(orig_width, orig_height, width=None, height=None, factor=None)
 	return width, height, factor
 # }}}
 
+def map_value(value, in_min, in_max, out_min, out_max) {# {{{
+		"""
+		Literally a copy of Arduino's "map" function.
+		"""
+		return (value - in_min) * (out_max - out_min) / (in_max - in_min) + out_min
+# }}}
 # }}}
 
 def calculate_size(obj, seen=None):
@@ -592,6 +598,10 @@ def timedelta_to_DHMS(dur, weeks=True, precision=0): # {{{
 	The `weeks` parameter controls whether or not time quantities larger than
 	7 days will roll over to a "weeks" specifier, or if the value should just
 	be kept to a larger number of days.
+
+	The `precision` parameter governs how many decimals of precision go into
+	the seconds field output. A precision value of less than 0 will result
+	in the seconds field being omitted.
 	"""
 	# }}}
 	ts = abs(dur.total_seconds())
@@ -623,12 +633,15 @@ def timedelta_to_DHMS(dur, weeks=True, precision=0): # {{{
 		strout += '%dw ' % wks
 	if days > 0 or weeks and wks > 0:
 		strout += '%dd ' % days
-	strout += "%02dh %02dm %02d" % (hours, mins, secs)
-	if precision > 0:
-		if precision > 6:
-			precision = 6
-		strout += '.' + str(micros).rjust(6, '0')[:precision]
-	strout += 's'
+	#strout += "%02dh %02dm %02d" % (hours, mins, secs)
+	strout += "%02dh %02dm" % (hours, mins)
+	if precision >= 0:
+		strout += " %02d" % secs
+		if precision > 0:
+			if precision > 6:
+				precision = 6
+			strout += '.' + str(micros).rjust(6, '0')[:precision]
+		strout += 's'
 	return strout
 # }}}
 def DHMS_to_timedelta(dhms, return_kwargs=False):# {{{
